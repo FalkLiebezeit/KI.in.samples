@@ -1,39 +1,39 @@
 <#
 .SYNOPSIS
-    Demonstriert parallele Verarbeitung in PowerShell
+    Demonstrates parallel processing in PowerShell
 
 .DESCRIPTION
-    ForEach-Object -Parallel (PowerShell 7+), Jobs und Runspaces
+    ForEach-Object -Parallel (PowerShell 7+), Jobs and Runspaces
 #>
 
-# Prüfen ob PowerShell 7+ verwendet wird
+# Check if PowerShell 7+ is being used
 $PS7Plus = $PSVersionTable.PSVersion.Major -ge 7
 
 if ($PS7Plus) {
     Write-Host "=== ForEach-Object -Parallel (PowerShell 7+) ==="
     
-    # Sequentielle Verarbeitung
-    Write-Host "`nSequentielle Verarbeitung:"
+    # Sequential processing
+    Write-Host "`nSequential processing:"
     $StopwatchSeq = [System.Diagnostics.Stopwatch]::StartNew()
     1..5 | ForEach-Object {
         Start-Sleep -Seconds 1
-        Write-Host "  Verarbeite $_"
+        Write-Host "  Processing $_"
     }
     $StopwatchSeq.Stop()
-    Write-Host "Zeit: $($StopwatchSeq.Elapsed.TotalSeconds) Sekunden"
+    Write-Host "Time: $($StopwatchSeq.Elapsed.TotalSeconds) seconds"
     
-    # Parallele Verarbeitung
-    Write-Host "`nParallele Verarbeitung:"
+    # Parallel processing
+    Write-Host "`nParallel processing:"
     $StopwatchPar = [System.Diagnostics.Stopwatch]::StartNew()
     1..5 | ForEach-Object -Parallel {
         Start-Sleep -Seconds 1
-        Write-Host "  Verarbeite $_"
+        Write-Host "  Processing $_"
     } -ThrottleLimit 5
     $StopwatchPar.Stop()
-    Write-Host "Zeit: $($StopwatchPar.Elapsed.TotalSeconds) Sekunden"
+    Write-Host "Time: $($StopwatchPar.Elapsed.TotalSeconds) seconds"
     
-    # Praktisches Beispiel: Mehrere URLs parallel abrufen
-    Write-Host "`n=== URLs parallel abrufen ==="
+    # Practical example: Fetch multiple URLs in parallel
+    Write-Host "`n=== Fetch URLs in Parallel ==="
     $urls = @(
         "https://www.google.com"
         "https://www.microsoft.com"
@@ -62,13 +62,13 @@ if ($PS7Plus) {
 }
 else {
     Write-Host "=== PowerShell Jobs (PowerShell 5.1) ===" -ForegroundColor Yellow
-    Write-Host "Hinweis: Für -Parallel benötigen Sie PowerShell 7+"
+    Write-Host "Note: For -Parallel you need PowerShell 7+"
 }
 
-# Background Jobs (funktioniert in allen Versionen)
+# Background Jobs (works in all versions)
 Write-Host "`n=== Background Jobs ==="
 
-# Job starten
+# Start job
 $job1 = Start-Job -ScriptBlock {
     Start-Sleep -Seconds 2
     Get-Process | Select-Object -First 10 Name, CPU
@@ -79,19 +79,19 @@ $job2 = Start-Job -ScriptBlock {
     Get-Service | Where-Object Status -eq 'Running' | Select-Object -First 10 Name
 }
 
-Write-Host "Jobs gestartet, warte auf Ergebnisse..."
+Write-Host "Jobs started, waiting for results..."
 
-# Auf Jobs warten
+# Wait for jobs
 Wait-Job -Job $job1, $job2 | Out-Null
 
-# Ergebnisse abrufen
-Write-Host "`nJob 1 - Prozesse:"
+# Retrieve results
+Write-Host "`nJob 1 - Processes:"
 Receive-Job -Job $job1 | Format-Table -AutoSize
 
-Write-Host "Job 2 - Dienste:"
+Write-Host "Job 2 - Services:"
 Receive-Job -Job $job2 | Format-Table -AutoSize
 
-# Jobs aufräumen
+# Clean up jobs
 Remove-Job -Job $job1, $job2
 
-Write-Host "`nJobs abgeschlossen und bereinigt"
+Write-Host "`nJobs completed and cleaned up"

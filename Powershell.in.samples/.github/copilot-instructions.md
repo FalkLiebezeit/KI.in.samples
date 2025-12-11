@@ -1,12 +1,12 @@
 # PowerShell Samples Workspace
 
-Dies ist ein Arbeitsbereich mit PowerShell-Beispielskripten, die verschiedene Features und Cmdlets demonstrieren.
+This is a workspace containing PowerShell sample scripts demonstrating various features and cmdlets.
 
-## Projektstruktur
-- Beispielskripte für grundlegende und erweiterte PowerShell-Funktionen
-- Gut dokumentierte Code-Beispiele
-- Best Practices für PowerShell-Entwicklung
+## Project Structure
+- Sample scripts for basic and advanced PowerShell functions
+- Well-documented code examples
+- PowerShell development best practices
 
-## Setup abgeschlossen
-- ✓ Arbeitsbereich erstellt
-- ✓ copilot-instructions.md erstellt
+## Setup Complete
+- ✓ Workspace created
+- ✓ copilot-instructions.md created

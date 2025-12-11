@@ -1,64 +1,64 @@
 <#
 .SYNOPSIS
-    Demonstriert Kontrollstrukturen in PowerShell
+    Demonstrates control structures in PowerShell
 
 .DESCRIPTION
-    If/Else, Switch, Loops und mehr
+    If/Else, Switch, Loops and more
 #>
 
 # If/ElseIf/Else
-$Temperatur = 22
+$Temperature = 22
 
-if ($Temperatur -lt 0) {
-    Write-Host "Es ist sehr kalt!"
+if ($Temperature -lt 0) {
+    Write-Host "It's very cold!"
 }
-elseif ($Temperatur -lt 15) {
-    Write-Host "Es ist kühl"
+elseif ($Temperature -lt 15) {
+    Write-Host "It's cool"
 }
-elseif ($Temperatur -lt 25) {
-    Write-Host "Angenehme Temperatur"
+elseif ($Temperature -lt 25) {
+    Write-Host "Pleasant temperature"
 }
 else {
-    Write-Host "Es ist warm!"
+    Write-Host "It's warm!"
 }
 
 # Switch Statement
-$Tag = "Montag"
+$Day = "Monday"
 
-switch ($Tag) {
-    "Montag"    { Write-Host "Wochenstart!" }
-    "Freitag"   { Write-Host "Fast Wochenende!" }
-    "Samstag"   { Write-Host "Wochenende!" }
-    "Sonntag"   { Write-Host "Wochenende!" }
-    default     { Write-Host "Normaler Wochentag" }
+switch ($Day) {
+    "Monday"    { Write-Host "Week start!" }
+    "Friday"    { Write-Host "Almost weekend!" }
+    "Saturday"  { Write-Host "Weekend!" }
+    "Sunday"    { Write-Host "Weekend!" }
+    default     { Write-Host "Regular weekday" }
 }
 
-# For-Schleife
-Write-Host "`nFor-Schleife:"
+# For loop
+Write-Host "`nFor loop:"
 for ($i = 1; $i -le 5; $i++) {
-    Write-Host "  Durchlauf $i"
+    Write-Host "  Iteration $i"
 }
 
-# ForEach-Schleife
-Write-Host "`nForEach-Schleife:"
-$Zahlen = 1..5
-foreach ($Zahl in $Zahlen) {
-    $Quadrat = $Zahl * $Zahl
-    Write-Host "  $Zahl² = $Quadrat"
+# ForEach loop
+Write-Host "`nForEach loop:"
+$Numbers = 1..5
+foreach ($Number in $Numbers) {
+    $Square = $Number * $Number
+    Write-Host "  $Number² = $Square"
 }
 
-# While-Schleife
-Write-Host "`nWhile-Schleife:"
+# While loop
+Write-Host "`nWhile loop:"
 $Counter = 1
 while ($Counter -le 3) {
     Write-Host "  Counter: $Counter"
     $Counter++
 }
 
-# Do-While-Schleife
-Write-Host "`nDo-While-Schleife:"
-$Wert = 1
+# Do-While loop
+Write-Host "`nDo-While loop:"
+$Value = 1
 do {
-    Write-Host "  Wert: $Wert"
-    $Wert++
-} while ($Wert -le 3)
+    Write-Host "  Value: $Value"
+    $Value++
+} while ($Value -le 3)

@@ -1,19 +1,19 @@
 <#
 .SYNOPSIS
-    MyUtils - Benutzerdefiniertes PowerShell-Modul
+    MyUtils - Custom PowerShell Module
 
 .DESCRIPTION
-    Sammlung nützlicher Hilfsfunktionen
+    Collection of useful utility functions
 #>
 
-# Funktion: Größe eines Verzeichnisses berechnen
+# Function: Calculate directory size
 function Get-DirectorySize {
     <#
     .SYNOPSIS
-        Berechnet die Gesamtgröße eines Verzeichnisses
+        Calculates the total size of a directory
     
     .PARAMETER Path
-        Pfad zum Verzeichnis
+        Path to the directory
     
     .EXAMPLE
         Get-DirectorySize -Path "C:\Windows"
@@ -25,7 +25,7 @@ function Get-DirectorySize {
     )
     
     if (-not (Test-Path $Path)) {
-        Write-Error "Pfad nicht gefunden: $Path"
+        Write-Error "Path not found: $Path"
         return
     }
     
@@ -33,22 +33,22 @@ function Get-DirectorySize {
     $TotalSize = ($Items | Measure-Object -Property Length -Sum).Sum
     
     [PSCustomObject]@{
-        Pfad = $Path
-        DateiAnzahl = $Items.Count
-        GroesseBytes = $TotalSize
-        GroesseMB = [math]::Round($TotalSize / 1MB, 2)
-        GroesseGB = [math]::Round($TotalSize / 1GB, 2)
+        Path = $Path
+        FileCount = $Items.Count
+        SizeBytes = $TotalSize
+        SizeMB = [math]::Round($TotalSize / 1MB, 2)
+        SizeGB = [math]::Round($TotalSize / 1GB, 2)
     }
 }
 
-# Funktion: Temporäre Dateien bereinigen
+# Function: Clean up temporary files
 function Clear-TempFiles {
     <#
     .SYNOPSIS
-        Bereinigt temporäre Dateien
+        Cleans up temporary files
     
     .PARAMETER DryRun
-        Wenn gesetzt, werden nur Dateien angezeigt, nicht gelöscht
+        If set, only displays files without deleting them
     
     .EXAMPLE
         Clear-TempFiles -DryRun
@@ -75,7 +75,7 @@ function Clear-TempFiles {
             
             if (-not $DryRun) {
                 $Files | Remove-Item -Force -ErrorAction SilentlyContinue
-                Write-Host "Bereinigt: $TempPath"
+                Write-Host "Cleaned: $TempPath"
             }
         }
     }
@@ -83,18 +83,18 @@ function Clear-TempFiles {
     $SizeMB = [math]::Round($TotalSize / 1MB, 2)
     
     if ($DryRun) {
-        Write-Host "DRY RUN: Würde $FileCount Dateien ($SizeMB MB) löschen"
+        Write-Host "DRY RUN: Would delete $FileCount files ($SizeMB MB)"
     }
     else {
-        Write-Host "Gelöscht: $FileCount Dateien ($SizeMB MB)"
+        Write-Host "Deleted: $FileCount files ($SizeMB MB)"
     }
 }
 
-# Funktion: System-Snapshot erstellen
+# Function: Create system snapshot
 function Get-SystemSnapshot {
     <#
     .SYNOPSIS
-        Erstellt einen Snapshot der wichtigsten Systemmetriken
+        Creates a snapshot of key system metrics
     
     .EXAMPLE
         Get-SystemSnapshot
@@ -107,33 +107,33 @@ function Get-SystemSnapshot {
     $RAM = Get-WmiObject Win32_ComputerSystem
     
     [PSCustomObject]@{
-        Zeitstempel = Get-Date
-        Computername = $env:COMPUTERNAME
-        CPU_Auslastung = (Get-Counter '\Processor(_Total)\% Processor Time').CounterSamples.CookedValue
-        RAM_GesamtGB = [math]::Round($RAM.TotalPhysicalMemory / 1GB, 2)
-        RAM_FreiGB = [math]::Round($OS.FreePhysicalMemory / 1MB / 1024, 2)
-        ProzessAnzahl = (Get-Process).Count
-        DiensteLaufend = (Get-Service | Where-Object Status -eq 'Running').Count
+        Timestamp = Get-Date
+        ComputerName = $env:COMPUTERNAME
+        CPU_Usage = (Get-Counter '\Processor(_Total)\% Processor Time').CounterSamples.CookedValue
+        RAM_TotalGB = [math]::Round($RAM.TotalPhysicalMemory / 1GB, 2)
+        RAM_FreeGB = [math]::Round($OS.FreePhysicalMemory / 1MB / 1024, 2)
+        ProcessCount = (Get-Process).Count
+        ServicesRunning = (Get-Service | Where-Object Status -eq 'Running').Count
     }
 }
 
-# Funktion: Log-Eintrag schreiben
+# Function: Write log entry
 function Write-Log {
     <#
     .SYNOPSIS
-        Schreibt formatierten Log-Eintrag
+        Writes formatted log entry
     
     .PARAMETER Message
-        Log-Nachricht
+        Log message
     
     .PARAMETER Level
-        Log-Level (Info, Warning, Error)
+        Log level (Info, Warning, Error)
     
     .PARAMETER LogFile
-        Pfad zur Log-Datei (optional)
+        Path to log file (optional)
     
     .EXAMPLE
-        Write-Log -Message "Vorgang gestartet" -Level Info
+        Write-Log -Message "Operation started" -Level Info
     #>
     [CmdletBinding()]
     param(
@@ -149,7 +149,7 @@ function Write-Log {
     $Timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
     $LogEntry = "[$Timestamp] [$Level] $Message"
     
-    # Konsolen-Ausgabe mit Farbe
+    # Console output with color
     $Color = switch ($Level) {
         "Info"    { "White" }
         "Warning" { "Yellow" }
@@ -158,11 +158,11 @@ function Write-Log {
     
     Write-Host $LogEntry -ForegroundColor $Color
     
-    # In Datei schreiben (optional)
+    # Write to file (optional)
     if ($LogFile) {
         Add-Content -Path $LogFile -Value $LogEntry
     }
 }
 
-# Funktionen exportieren
+# Export functions
 Export-ModuleMember -Function Get-DirectorySize, Clear-TempFiles, Get-SystemSnapshot, Write-Log

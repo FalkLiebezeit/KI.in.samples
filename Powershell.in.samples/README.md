@@ -1,64 +1,64 @@
 # PowerShell Samples
 
-Eine Sammlung von PowerShell-Beispielskripten, die verschiedene Features, Cmdlets und Best Practices demonstrieren.
+A collection of PowerShell sample scripts demonstrating various features, cmdlets, and best practices.
 
-## 📁 Projektstruktur
+## 📁 Project Structure
 
-- **basics/** - Grundlegende PowerShell-Konzepte
-- **advanced/** - Erweiterte Techniken und Features
-- **automation/** - Automatisierungsskripte
-- **modules/** - Benutzerdefinierte PowerShell-Module
+- **basics/** - Fundamental PowerShell concepts
+- **advanced/** - Advanced techniques and features
+- **automation/** - Automation scripts
+- **modules/** - Custom PowerShell modules
 
-## 🚀 Erste Schritte
+## 🚀 Getting Started
 
-### Voraussetzungen
-- PowerShell 5.1 oder höher (PowerShell 7+ empfohlen)
-- Windows, macOS oder Linux
+### Prerequisites
+- PowerShell 5.1 or higher (PowerShell 7+ recommended)
+- Windows, macOS, or Linux
 
-### Ausführen der Beispiele
+### Running the Examples
 ```powershell
-# Navigieren Sie zum gewünschten Beispielordner
+# Navigate to the desired example folder
 cd basics
 
-# Skript ausführen
+# Execute script
 .\example.ps1
 ```
 
-## 📚 Beispielkategorien
+## 📚 Example Categories
 
 ### Basics
-Grundlegende PowerShell-Konzepte für Einsteiger:
-- Variablen und Datentypen
-- Kontrollstrukturen (if/else, loops)
-- Funktionen
-- Pipeline-Operationen
+Fundamental PowerShell concepts for beginners:
+- Variables and data types
+- Control structures (if/else, loops)
+- Functions
+- Pipeline operations
 
 ### Advanced
-Fortgeschrittene Themen:
-- Fehlerbehandlung
-- Objektorientierung
-- Remote-Verwaltung
-- Parallele Verarbeitung
+Advanced topics:
+- Error handling
+- Object-oriented programming
+- Remote management
+- Parallel processing
 
 ### Automation
-Praktische Automatisierungsskripte:
-- Dateiverwaltung
-- Systemadministration
-- Netzwerkoperationen
-- Scheduled Tasks
+Practical automation scripts:
+- File management
+- System administration
+- Network operations
+- Scheduled tasks
 
 ## 📝 Best Practices
 
-- Verwenden Sie aussagekräftige Variablennamen
-- Kommentieren Sie Ihren Code
-- Nutzen Sie Approved Verbs für Funktionen
-- Implementieren Sie Fehlerbehandlung
-- Testen Sie Skripte in sicherer Umgebung
+- Use descriptive variable names
+- Comment your code
+- Use approved verbs for functions
+- Implement error handling
+- Test scripts in a safe environment
 
-## 🤝 Beiträge
+## 🤝 Contributions
 
-Beispiele werden kontinuierlich erweitert und aktualisiert.
+Examples are continuously expanded and updated.
 
-## 📄 Lizenz
+## 📄 License
 
-Diese Beispiele dienen Bildungszwecken.
+These examples are for educational purposes.

@@ -1,55 +1,55 @@
 <#
 .SYNOPSIS
-    Demonstriert Fehlerbehandlung in PowerShell
+    Demonstrates error handling in PowerShell
 
 .DESCRIPTION
-    Try/Catch/Finally, ErrorAction und Fehlerbehandlung
+    Try/Catch/Finally, ErrorAction and error handling
 #>
 
 # Try-Catch-Finally
 Write-Host "=== Try-Catch-Finally ==="
 try {
-    # Versuch, durch Null zu teilen
+    # Attempt to divide by zero
     $Ergebnis = 10 / 0
-    Write-Host "Ergebnis: $Ergebnis"
+    Write-Host "Result: $Ergebnis"
 }
 catch [System.DivideByZeroException] {
-    Write-Host "Fehler: Division durch Null ist nicht erlaubt!" -ForegroundColor Red
+    Write-Host "Error: Division by zero is not allowed!" -ForegroundColor Red
 }
 catch {
-    Write-Host "Ein unerwarteter Fehler ist aufgetreten: $_" -ForegroundColor Red
+    Write-Host "An unexpected error occurred: $_" -ForegroundColor Red
 }
 finally {
-    Write-Host "Cleanup: Dieser Block wird immer ausgeführt"
+    Write-Host "Cleanup: This block is always executed"
 }
 
-# Try-Catch mit spezifischen Fehlern
-Write-Host "`n=== Datei-Zugriff mit Fehlerbehandlung ==="
+# Try-Catch with specific errors
+Write-Host "`n=== File Access with Error Handling ==="
 try {
-    $Inhalt = Get-Content -Path "C:\NichtVorhandeneDatei.txt" -ErrorAction Stop
+    $Inhalt = Get-Content -Path "C:\NonExistentFile.txt" -ErrorAction Stop
 }
 catch [System.IO.FileNotFoundException] {
-    Write-Host "Datei wurde nicht gefunden" -ForegroundColor Yellow
+    Write-Host "File was not found" -ForegroundColor Yellow
 }
 catch {
-    Write-Host "Fehler beim Lesen der Datei: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "Error reading file: $($_.Exception.Message)" -ForegroundColor Red
 }
 
 # ErrorAction Parameter
-Write-Host "`n=== ErrorAction Beispiele ==="
+Write-Host "`n=== ErrorAction Examples ==="
 
-# SilentlyContinue - Fehler unterdrücken
-$Dienst = Get-Service -Name "NichtVorhandenerDienst" -ErrorAction SilentlyContinue
+# SilentlyContinue - Suppress errors
+$Dienst = Get-Service -Name "NonExistentService" -ErrorAction SilentlyContinue
 if ($null -eq $Dienst) {
-    Write-Host "Dienst nicht gefunden (Fehler wurde unterdrückt)"
+    Write-Host "Service not found (error was suppressed)"
 }
 
-# Eigene Fehler werfen
+# Throw custom errors
 function Test-Number {
     param([int]$Zahl)
     
     if ($Zahl -lt 0) {
-        throw "Negative Zahlen sind nicht erlaubt!"
+        throw "Negative numbers are not allowed!"
     }
     return $Zahl * 2
 }
@@ -58,14 +58,14 @@ try {
     $Ergebnis = Test-Number -Zahl -5
 }
 catch {
-    Write-Host "Fehler in Test-Number: $_" -ForegroundColor Red
+    Write-Host "Error in Test-Number: $_" -ForegroundColor Red
 }
 
 # $Error Variable
-Write-Host "`n=== Fehlerprotokoll ==="
-Write-Host "Anzahl der Fehler in dieser Sitzung: $($Error.Count)"
+Write-Host "`n=== Error Log ==="
+Write-Host "Number of errors in this session: $($Error.Count)"
 if ($Error.Count -gt 0) {
-    Write-Host "Letzter Fehler: $($Error[0].Exception.Message)"
+    Write-Host "Last error: $($Error[0].Exception.Message)"
 }
 
 # ErrorActionPreference
@@ -74,11 +74,11 @@ $OriginalPreference = $ErrorActionPreference
 $ErrorActionPreference = "Stop"
 
 try {
-    # Diese Operation würde normalerweise nur eine Warnung ausgeben
-    Get-Item "C:\NichtVorhanden" 
+    # This operation would normally only issue a warning
+    Get-Item "C:\NonExistent" 
 }
 catch {
-    Write-Host "Fehler abgefangen durch ErrorActionPreference Stop" -ForegroundColor Yellow
+    Write-Host "Error caught by ErrorActionPreference Stop" -ForegroundColor Yellow
 }
 finally {
     $ErrorActionPreference = $OriginalPreference

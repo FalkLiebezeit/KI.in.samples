@@ -1,17 +1,17 @@
 <#
 .SYNOPSIS
-    Demonstriert Funktionen in PowerShell
+    Demonstrates functions in PowerShell
 
 .DESCRIPTION
-    Verschiedene Arten von Funktionen und Parameter
+    Various types of functions and parameters
 #>
 
-# Einfache Funktion
+# Simple function
 function Write-Greeting {
-    Write-Host "Hallo aus einer Funktion!"
+    Write-Host "Hello from a function!"
 }
 
-# Funktion mit Parametern
+# Function with parameters
 function Get-Sum {
     param(
         [int]$A,
@@ -20,49 +20,49 @@ function Get-Sum {
     return $A + $B
 }
 
-# Funktion mit erweiterten Parametern
+# Function with advanced parameters
 function Get-PersonInfo {
     param(
         [Parameter(Mandatory=$true)]
         [string]$Name,
         
         [Parameter(Mandatory=$false)]
-        [int]$Alter = 0,
+        [int]$Age = 0,
         
-        [ValidateSet("Berlin", "München", "Hamburg")]
-        [string]$Stadt = "Berlin"
+        [ValidateSet("Berlin", "Munich", "Hamburg")]
+        [string]$City = "Berlin"
     )
     
     Write-Host "Name: $Name"
-    Write-Host "Alter: $Alter"
-    Write-Host "Stadt: $Stadt"
+    Write-Host "Age: $Age"
+    Write-Host "City: $City"
 }
 
-# Funktion mit Pipeline-Unterstützung
+# Function with pipeline support
 function Get-Square {
     param(
         [Parameter(ValueFromPipeline=$true)]
-        [int]$Zahl
+        [int]$Number
     )
     
     process {
-        return $Zahl * $Zahl
+        return $Number * $Number
     }
 }
 
-# Beispielaufrufe
-Write-Host "=== Einfache Funktion ==="
+# Example calls
+Write-Host "=== Simple Function ==="
 Write-Greeting
 
-Write-Host "`n=== Funktion mit Parametern ==="
-$Summe = Get-Sum -A 10 -B 32
-Write-Host "Summe: $Summe"
+Write-Host "`n=== Function with Parameters ==="
+$Sum = Get-Sum -A 10 -B 32
+Write-Host "Sum: $Sum"
 
-Write-Host "`n=== Erweiterte Parameter ==="
-Get-PersonInfo -Name "Anna Schmidt" -Alter 28 -Stadt "Hamburg"
+Write-Host "`n=== Advanced Parameters ==="
+Get-PersonInfo -Name "Anna Schmidt" -Age 28 -City "Hamburg"
 
-Write-Host "`n=== Pipeline-Funktion ==="
-1..5 | Get-Square | ForEach-Object { Write-Host "Quadrat: $_" }
+Write-Host "`n=== Pipeline Function ==="
+1..5 | Get-Square | ForEach-Object { Write-Host "Square: $_" }
 
 # Advanced Function (Cmdlet-Style)
 function Get-FileSize {
@@ -75,9 +75,9 @@ function Get-FileSize {
     if (Test-Path $Path) {
         $Item = Get-Item $Path
         $Size = $Item.Length / 1KB
-        Write-Host "Dateigröße: $([math]::Round($Size, 2)) KB"
+        Write-Host "File size: $([math]::Round($Size, 2)) KB"
     }
     else {
-        Write-Warning "Datei nicht gefunden: $Path"
+        Write-Warning "File not found: $Path"
     }
 }

@@ -1,45 +1,45 @@
 <#
 .SYNOPSIS
-    Demonstriert die Verwendung von Variablen in PowerShell
+    Demonstrates the use of variables in PowerShell
 
 .DESCRIPTION
-    Dieses Skript zeigt verschiedene Variablentypen und deren Verwendung
+    This script shows various variable types and their usage
 #>
 
-# String-Variablen
+# String variables
 $Name = "PowerShell"
-$Greeting = "Hallo, $Name!"
+$Greeting = "Hello, $Name!"
 Write-Host $Greeting
 
-# Numerische Variablen
-$Zahl1 = 42
-$Zahl2 = 8
-$Summe = $Zahl1 + $Zahl2
-Write-Host "Summe: $Summe"
+# Numeric variables
+$Number1 = 42
+$Number2 = 8
+$Sum = $Number1 + $Number2
+Write-Host "Sum: $Sum"
 
-# Boolean-Variablen
-$IstAktiv = $true
-$IstGesperrt = $false
+# Boolean variables
+$IsActive = $true
+$IsLocked = $false
 
-if ($IstAktiv) {
-    Write-Host "Status: Aktiv"
+if ($IsActive) {
+    Write-Host "Status: Active"
 }
 
 # Arrays
-$Farben = @("Rot", "Grün", "Blau")
-Write-Host "Erste Farbe: $($Farben[0])"
-Write-Host "Alle Farben: $($Farben -join ', ')"
+$Colors = @("Red", "Green", "Blue")
+Write-Host "First color: $($Colors[0])"
+Write-Host "All colors: $($Colors -join ', ')"
 
 # HashTables (Dictionaries)
 $Person = @{
-    Name = "Max Mustermann"
-    Alter = 30
-    Stadt = "Berlin"
+    Name = "John Doe"
+    Age = 30
+    City = "New York"
 }
 
 Write-Host "Name: $($Person.Name)"
-Write-Host "Alter: $($Person.Alter)"
+Write-Host "Age: $($Person.Age)"
 
-# Umgebungsvariablen
-Write-Host "Computername: $env:COMPUTERNAME"
-Write-Host "Benutzername: $env:USERNAME"
+# Environment variables
+Write-Host "Computer name: $env:COMPUTERNAME"
+Write-Host "Username: $env:USERNAME"

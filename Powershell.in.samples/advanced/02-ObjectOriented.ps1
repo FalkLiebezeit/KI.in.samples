@@ -1,36 +1,36 @@
 <#
 .SYNOPSIS
-    Demonstriert objektorientierte Programmierung in PowerShell
+    Demonstrates object-oriented programming in PowerShell
 
 .DESCRIPTION
-    Klassen, Vererbung und Objekte in PowerShell 5+
+    Classes, inheritance and objects in PowerShell 5+
 #>
 
-# Einfache Klasse definieren
+# Define simple class
 class Person {
     [string]$Vorname
     [string]$Nachname
     [int]$Alter
     
-    # Konstruktor
+    # Constructor
     Person([string]$vorname, [string]$nachname, [int]$alter) {
         $this.Vorname = $vorname
         $this.Nachname = $nachname
         $this.Alter = $alter
     }
     
-    # Methode
+    # Method
     [string]GetVollstaendigerName() {
         return "$($this.Vorname) $($this.Nachname)"
     }
     
     [void]GeburtstagFeiern() {
         $this.Alter++
-        Write-Host "$($this.GetVollstaendigerName()) ist jetzt $($this.Alter) Jahre alt"
+        Write-Host "$($this.GetVollstaendigerName()) is now $($this.Alter) years old"
     }
 }
 
-# Klasse mit Vererbung
+# Class with inheritance
 class Mitarbeiter : Person {
     [string]$Position
     [decimal]$Gehalt
@@ -43,7 +43,7 @@ class Mitarbeiter : Person {
     
     [void]ErhoehungGeben([decimal]$prozent) {
         $this.Gehalt = $this.Gehalt * (1 + $prozent / 100)
-        Write-Host "$($this.GetVollstaendigerName()) erhält eine Gehaltserhöhung auf $($this.Gehalt)€"
+        Write-Host "$($this.GetVollstaendigerName()) receives a salary increase to $($this.Gehalt)€"
     }
     
     [string]GetInfo() {
@@ -51,31 +51,31 @@ class Mitarbeiter : Person {
     }
 }
 
-# Beispiele verwenden
-Write-Host "=== Person-Objekt ==="
+# Using examples
+Write-Host "=== Person Object ==="
 $person1 = [Person]::new("Max", "Mustermann", 30)
 Write-Host "Name: $($person1.GetVollstaendigerName())"
-Write-Host "Alter: $($person1.Alter)"
+Write-Host "Age: $($person1.Alter)"
 $person1.GeburtstagFeiern()
 
-Write-Host "`n=== Mitarbeiter-Objekt ==="
+Write-Host "`n=== Employee Object ==="
 $mitarbeiter1 = [Mitarbeiter]::new("Anna", "Schmidt", 28, "Entwicklerin", 55000)
 Write-Host $mitarbeiter1.GetInfo()
 $mitarbeiter1.ErhoehungGeben(10)
 
-# PSCustomObject (Alternative für einfache Objekte)
+# PSCustomObject (Alternative for simple objects)
 Write-Host "`n=== PSCustomObject ==="
 $kunde = [PSCustomObject]@{
     KundenID = 1001
-    Name = "Firma ABC"
+    Name = "Company ABC"
     Ort = "Berlin"
     Umsatz = 150000
 }
 
-Write-Host "Kunde: $($kunde.Name) aus $($kunde.Ort)"
+Write-Host "Customer: $($kunde.Name) from $($kunde.Ort)"
 
-# Array von Objekten
-Write-Host "`n=== Array von Mitarbeitern ==="
+# Array of objects
+Write-Host "`n=== Array of Employees ==="
 $team = @(
     [Mitarbeiter]::new("Lisa", "Müller", 32, "Team Lead", 65000)
     [Mitarbeiter]::new("Tom", "Weber", 25, "Junior Dev", 45000)
@@ -86,6 +86,6 @@ $team | ForEach-Object {
     Write-Host "  - $($_.GetInfo())"
 }
 
-# Gesamtgehalt berechnen
+# Calculate total salary
 $GesamtGehalt = ($team | Measure-Object -Property Gehalt -Sum).Sum
-Write-Host "`nGesamtgehalt: $GesamtGehalt€"
+Write-Host "`nTotal salary: $GesamtGehalt€"

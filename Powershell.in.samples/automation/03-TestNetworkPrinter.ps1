@@ -1,15 +1,15 @@
 <#
 .SYNOPSIS
-    Testet einen Netzwerkdrucker und löst einen Testdruck aus
+    Tests a network printer and triggers a test print
 
 .DESCRIPTION
-    Prüft die Netzwerkverbindung zu einem Drucker und sendet eine Testseite
+    Checks the network connection to a printer and sends a test page
 
 .PARAMETER PrinterIP
-    IP-Adresse des Netzwerkdruckers
+    IP address of the network printer
 
 .PARAMETER PrinterName
-    Name für den temporären Drucker (optional)
+    Name for the temporary printer (optional)
 
 .EXAMPLE
     .\03-TestNetworkPrinter.ps1 -PrinterIP "10.24.1.197"
@@ -21,197 +21,197 @@ param(
     [string]$PrinterIP = "10.24.1.197",
     
     [Parameter(Mandatory=$false)]
-    [string]$PrinterName = "TestDrucker_$PrinterIP"
+    [string]$PrinterName = "TestPrinter_$PrinterIP"
 )
 
-Write-Host "=== NETZWERKDRUCKER TEST ===" -ForegroundColor Cyan
-Write-Host "Drucker-IP: $PrinterIP"
-Write-Host "Zeitstempel: $(Get-Date -Format 'dd.MM.yyyy HH:mm:ss')"
+Write-Host "=== NETWORK PRINTER TEST ===" -ForegroundColor Cyan
+Write-Host "Printer IP: $PrinterIP"
+Write-Host "Timestamp: $(Get-Date -Format 'dd.MM.yyyy HH:mm:ss')"
 Write-Host ""
 
-# Schritt 1: Netzwerkverbindung testen
-Write-Host "--- Schritt 1: Netzwerkverbindung testen ---" -ForegroundColor Yellow
+# Step 1: Test network connection
+Write-Host "--- Step 1: Testing Network Connection ---" -ForegroundColor Yellow
 try {
     $PingResult = Test-Connection -ComputerName $PrinterIP -Count 3 -ErrorAction Stop
     $AvgResponseTime = ($PingResult | Measure-Object -Property ResponseTime -Average).Average
     
-    Write-Host "✓ Drucker ist erreichbar" -ForegroundColor Green
-    Write-Host "  Erfolgreiche Pings: $($PingResult.Count)"
-    Write-Host "  Durchschnittliche Antwortzeit: $([math]::Round($AvgResponseTime, 2)) ms"
+    Write-Host "✓ Printer is reachable" -ForegroundColor Green
+    Write-Host "  Successful pings: $($PingResult.Count)"
+    Write-Host "  Average response time: $([math]::Round($AvgResponseTime, 2)) ms"
 }
 catch {
-    Write-Host "✗ Drucker ist nicht erreichbar!" -ForegroundColor Red
-    Write-Host "  Fehler: $($_.Exception.Message)" -ForegroundColor Red
-    Write-Host "`nBitte überprüfen Sie:"
-    Write-Host "  - IP-Adresse korrekt: $PrinterIP"
-    Write-Host "  - Drucker ist eingeschaltet"
-    Write-Host "  - Netzwerkverbindung aktiv"
-    Write-Host "  - Firewall lässt ICMP-Pakete zu"
+    Write-Host "✗ Printer is not reachable!" -ForegroundColor Red
+    Write-Host "  Error: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "`nPlease check:"
+    Write-Host "  - IP address is correct: $PrinterIP"
+    Write-Host "  - Printer is powered on"
+    Write-Host "  - Network connection is active"
+    Write-Host "  - Firewall allows ICMP packets"
     exit 1
 }
 
-# Schritt 2: Port 9100 testen (Standard Raw TCP/IP Port für Drucker)
-Write-Host "`n--- Schritt 2: Druckerport testen ---" -ForegroundColor Yellow
+# Step 2: Test port 9100 (Standard Raw TCP/IP port for printers)
+Write-Host "`n--- Step 2: Testing Printer Port ---" -ForegroundColor Yellow
 try {
     $TcpClient = New-Object System.Net.Sockets.TcpClient
     $Connect = $TcpClient.BeginConnect($PrinterIP, 9100, $null, $null)
     $Wait = $Connect.AsyncWaitHandle.WaitOne(3000, $false)
     
     if ($Wait -and $TcpClient.Connected) {
-        Write-Host "✓ Port 9100 ist offen (Raw TCP/IP Printing)" -ForegroundColor Green
+        Write-Host "✓ Port 9100 is open (Raw TCP/IP Printing)" -ForegroundColor Green
         $TcpClient.Close()
     }
     else {
-        Write-Host "⚠ Port 9100 antwortet nicht" -ForegroundColor Yellow
-        Write-Host "  Der Drucker könnte andere Ports verwenden (IPP: 631, LPD: 515)" -ForegroundColor Yellow
+        Write-Host "⚠ Port 9100 not responding" -ForegroundColor Yellow
+        Write-Host "  The printer may be using other ports (IPP: 631, LPD: 515)" -ForegroundColor Yellow
         $TcpClient.Close()
     }
 }
 catch {
-    Write-Host "⚠ Porttest fehlgeschlagen: $($_.Exception.Message)" -ForegroundColor Yellow
+    Write-Host "⚠ Port test failed: $($_.Exception.Message)" -ForegroundColor Yellow
 }
 
-# Schritt 3: Drucker installieren oder finden
-Write-Host "`n--- Schritt 3: Drucker einrichten ---" -ForegroundColor Yellow
+# Step 3: Install or find printer
+Write-Host "`n--- Step 3: Setting Up Printer ---" -ForegroundColor Yellow
 
-# Prüfen ob Drucker bereits existiert
+# Check if printer already exists
 $ExistingPrinter = Get-Printer -Name $PrinterName -ErrorAction SilentlyContinue
 
 if ($ExistingPrinter) {
-    Write-Host "✓ Drucker '$PrinterName' bereits installiert" -ForegroundColor Green
+    Write-Host "✓ Printer '$PrinterName' already installed" -ForegroundColor Green
 }
 else {
-    Write-Host "Installiere temporären Drucker..."
+    Write-Host "Installing temporary printer..."
     
     try {
-        # Versuche Standard-Treiber zu verwenden
+        # Try to use standard driver
         $DriverName = "Generic / Text Only"
         
-        # Erstelle TCP/IP Port
+        # Create TCP/IP port
         $PortName = "IP_$PrinterIP"
         $ExistingPort = Get-PrinterPort -Name $PortName -ErrorAction SilentlyContinue
         
         if (-not $ExistingPort) {
             Add-PrinterPort -Name $PortName -PrinterHostAddress $PrinterIP -ErrorAction Stop
-            Write-Host "✓ Druckerport erstellt: $PortName" -ForegroundColor Green
+            Write-Host "✓ Printer port created: $PortName" -ForegroundColor Green
         }
         else {
-            Write-Host "✓ Druckerport existiert bereits: $PortName" -ForegroundColor Green
+            Write-Host "✓ Printer port already exists: $PortName" -ForegroundColor Green
         }
         
-        # Drucker hinzufügen
+        # Add printer
         Add-Printer -Name $PrinterName -DriverName $DriverName -PortName $PortName -ErrorAction Stop
-        Write-Host "✓ Drucker '$PrinterName' installiert" -ForegroundColor Green
+        Write-Host "✓ Printer '$PrinterName' installed" -ForegroundColor Green
     }
     catch {
-        Write-Host "✗ Fehler beim Installieren des Druckers: $($_.Exception.Message)" -ForegroundColor Red
-        Write-Host "`nAlternative: Manuelle Druckerinstallation erforderlich" -ForegroundColor Yellow
-        Write-Host "1. Öffnen Sie Einstellungen → Drucker & Scanner"
-        Write-Host "2. Fügen Sie den Drucker mit IP $PrinterIP hinzu"
+        Write-Host "✗ Error installing printer: $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "`nAlternative: Manual printer installation required" -ForegroundColor Yellow
+        Write-Host "1. Open Settings → Printers & Scanners"
+        Write-Host "2. Add the printer with IP $PrinterIP"
         exit 1
     }
 }
 
-# Schritt 4: Druckerstatus prüfen
-Write-Host "`n--- Schritt 4: Druckerstatus prüfen ---" -ForegroundColor Yellow
+# Step 4: Check printer status
+Write-Host "`n--- Step 4: Checking Printer Status ---" -ForegroundColor Yellow
 try {
     $Printer = Get-Printer -Name $PrinterName -ErrorAction Stop
     Write-Host "Status: $($Printer.PrinterStatus)"
-    Write-Host "Bereit: $($Printer.PrinterStatus -eq 'Normal' -or $Printer.PrinterStatus -eq 'Idle')"
+    Write-Host "Ready: $($Printer.PrinterStatus -eq 'Normal' -or $Printer.PrinterStatus -eq 'Idle')"
     
     if ($Printer.JobCount -gt 0) {
-        Write-Host "⚠ Druckaufträge in Warteschlange: $($Printer.JobCount)" -ForegroundColor Yellow
+        Write-Host "⚠ Print jobs in queue: $($Printer.JobCount)" -ForegroundColor Yellow
     }
 }
 catch {
-    Write-Host "⚠ Konnte Druckerstatus nicht abrufen" -ForegroundColor Yellow
+    Write-Host "⚠ Could not retrieve printer status" -ForegroundColor Yellow
 }
 
-# Schritt 5: Testseite drucken
-Write-Host "`n--- Schritt 5: Testdruck auslösen ---" -ForegroundColor Yellow
+# Step 5: Print test page
+Write-Host "`n--- Step 5: Triggering Test Print ---" -ForegroundColor Yellow
 
-$Continue = Read-Host "Möchten Sie eine Testseite drucken? (J/N)"
+$Continue = Read-Host "Would you like to print a test page? (Y/N)"
 
-if ($Continue -eq "J" -or $Continue -eq "j") {
+if ($Continue -eq "Y" -or $Continue -eq "y") {
     try {
-        # Testseite über Drucker-Eigenschaften
-        $PrinterObject = Get-CimInstance -ClassName Win32_Printer -Filter "Name='$($PrinterName.Replace('\','\\'))'"
+        # Test page via printer properties
+        $PrinterObject = Get-CimInstance -ClassName Win32_Printer -Filter "Name='$($PrinterName.Replace('\\','\\\\'))'"
         
         if ($PrinterObject) {
             $Result = Invoke-CimMethod -InputObject $PrinterObject -MethodName PrintTestPage
             
             if ($Result.ReturnValue -eq 0) {
-                Write-Host "✓ Testseite wurde an den Drucker gesendet!" -ForegroundColor Green
+                Write-Host "✓ Test page has been sent to the printer!" -ForegroundColor Green
             }
             else {
-                Write-Host "⚠ Testseite konnte nicht gesendet werden (Code: $($Result.ReturnValue))" -ForegroundColor Yellow
+                Write-Host "⚠ Test page could not be sent (Code: $($Result.ReturnValue))" -ForegroundColor Yellow
             }
         }
         else {
-            Write-Host "⚠ Drucker-Objekt nicht gefunden für WMI-Methode" -ForegroundColor Yellow
+            Write-Host "⚠ Printer object not found for WMI method" -ForegroundColor Yellow
             
-            # Alternative: Textdatei drucken
-            Write-Host "`nAlternative: Erstelle Text-Testseite..." -ForegroundColor Cyan
+            # Alternative: Print text file
+            Write-Host "`nAlternative: Creating text test page..." -ForegroundColor Cyan
             $TempFile = Join-Path $env:TEMP "DruckerTest_$(Get-Date -Format 'yyyyMMdd_HHmmss').txt"
             
             $TestContent = @"
 ═══════════════════════════════════════════
-        DRUCKER TESTSEITE
+        PRINTER TEST PAGE
 ═══════════════════════════════════════════
 
-Drucker-IP:    $PrinterIP
-Druckername:   $PrinterName
-Zeitstempel:   $(Get-Date -Format 'dd.MM.yyyy HH:mm:ss')
+Printer IP:    $PrinterIP
+Printer Name:  $PrinterName
+Timestamp:     $(Get-Date -Format 'dd.MM.yyyy HH:mm:ss')
 Computer:      $env:COMPUTERNAME
-Benutzer:      $env:USERNAME
+User:          $env:USERNAME
 
 ═══════════════════════════════════════════
-Status:        Test erfolgreich gesendet
+Status:        Test successfully sent
 ═══════════════════════════════════════════
 "@
             
             Set-Content -Path $TempFile -Value $TestContent -Encoding UTF8
             Start-Process -FilePath $TempFile -Verb Print -Wait
             
-            Write-Host "✓ Testdatei erstellt und an Drucker gesendet: $TempFile" -ForegroundColor Green
+            Write-Host "✓ Test file created and sent to printer: $TempFile" -ForegroundColor Green
             Start-Sleep -Seconds 2
             Remove-Item $TempFile -ErrorAction SilentlyContinue
         }
         
-        Write-Host "`nBitte überprüfen Sie den Drucker auf die Testseite."
+        Write-Host "`nPlease check the printer for the test page."
     }
     catch {
-        Write-Host "✗ Fehler beim Drucken: $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "✗ Error printing: $($_.Exception.Message)" -ForegroundColor Red
     }
 }
 else {
-    Write-Host "Testdruck übersprungen." -ForegroundColor Gray
+    Write-Host "Test print skipped." -ForegroundColor Gray
 }
 
-# Schritt 6: Aufräumen (optional)
-Write-Host "`n--- Schritt 6: Aufräumen ---" -ForegroundColor Yellow
-$Cleanup = Read-Host "Möchten Sie den Test-Drucker entfernen? (J/N)"
+# Step 6: Cleanup (optional)
+Write-Host "`n--- Step 6: Cleanup ---" -ForegroundColor Yellow
+$Cleanup = Read-Host "Would you like to remove the test printer? (Y/N)"
 
-if ($Cleanup -eq "J" -or $Cleanup -eq "j") {
+if ($Cleanup -eq "Y" -or $Cleanup -eq "y") {
     try {
         Remove-Printer -Name $PrinterName -ErrorAction Stop
-        Write-Host "✓ Drucker '$PrinterName' entfernt" -ForegroundColor Green
+        Write-Host "✓ Printer '$PrinterName' removed" -ForegroundColor Green
         
-        # Port entfernen (optional)
-        $RemovePort = Read-Host "Auch den Druckerport entfernen? (J/N)"
-        if ($RemovePort -eq "J" -or $RemovePort -eq "j") {
+        # Remove port (optional)
+        $RemovePort = Read-Host "Also remove the printer port? (Y/N)"
+        if ($RemovePort -eq "Y" -or $RemovePort -eq "y") {
             $PortName = "IP_$PrinterIP"
             Remove-PrinterPort -Name $PortName -ErrorAction SilentlyContinue
-            Write-Host "✓ Druckerport entfernt" -ForegroundColor Green
+            Write-Host "✓ Printer port removed" -ForegroundColor Green
         }
     }
     catch {
-        Write-Host "⚠ Fehler beim Entfernen: $($_.Exception.Message)" -ForegroundColor Yellow
+        Write-Host "⚠ Error removing: $($_.Exception.Message)" -ForegroundColor Yellow
     }
 }
 
-Write-Host "`n=== TEST ABGESCHLOSSEN ===" -ForegroundColor Cyan
-Write-Host "Zusammenfassung:"
-Write-Host "  - Netzwerkverbindung: ✓"
-Write-Host "  - Drucker-IP: $PrinterIP"
-Write-Host "  - Druckername: $PrinterName"
+Write-Host "`n=== TEST COMPLETED ===" -ForegroundColor Cyan
+Write-Host "Summary:"
+Write-Host "  - Network connection: ✓"
+Write-Host "  - Printer IP: $PrinterIP"
+Write-Host "  - Printer name: $PrinterName"

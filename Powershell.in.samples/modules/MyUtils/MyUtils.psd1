@@ -1,29 +1,29 @@
 @{
-    # Skript-Modul oder Binärmoduldatei, die diesem Manifest zugeordnet ist
+    # Script module or binary module file associated with this manifest
     RootModule = 'MyUtils.psm1'
     
-    # Versionsnummer dieses Moduls
+    # Version number of this module
     ModuleVersion = '1.0.0'
     
-    # ID zur eindeutigen Identifizierung dieses Moduls
+    # ID used to uniquely identify this module
     GUID = 'a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d'
     
-    # Autor dieses Moduls
+    # Author of this module
     Author = 'PowerShell Samples'
     
-    # Unternehmen oder Hersteller dieses Moduls
+    # Company or vendor of this module
     CompanyName = 'Demo'
     
-    # Urheberrechtserklärung für dieses Modul
-    Copyright = '(c) 2025. Alle Rechte vorbehalten.'
+    # Copyright statement for this module
+    Copyright = '(c) 2025. All rights reserved.'
     
-    # Beschreibung der von diesem Modul bereitgestellten Funktionen
-    Description = 'Sammlung nützlicher Hilfsfunktionen für Systemverwaltung und Automatisierung'
+    # Description of the functionality provided by this module
+    Description = 'Collection of useful utility functions for system administration and automation'
     
-    # Die für dieses Modul mindestens erforderliche Version des Windows PowerShell-Moduls
+    # Minimum version of the Windows PowerShell engine required by this module
     PowerShellVersion = '5.1'
     
-    # Aus diesem Modul zu exportierende Funktionen
+    # Functions to export from this module
     FunctionsToExport = @(
         'Get-DirectorySize'
         'Clear-TempFiles'
@@ -31,23 +31,23 @@
         'Write-Log'
     )
     
-    # Aus diesem Modul zu exportierende Cmdlets
+    # Cmdlets to export from this module
     CmdletsToExport = @()
     
-    # Aus diesem Modul zu exportierende Variablen
+    # Variables to export from this module
     VariablesToExport = @()
     
-    # Aus diesem Modul zu exportierende Aliase
+    # Aliases to export from this module
     AliasesToExport = @()
     
-    # Private Daten, die an das in "RootModule/ModuleToProcess" angegebene Modul übergeben werden sollen
+    # Private data to pass to the module specified in RootModule/ModuleToProcess
     PrivateData = @{
         PSData = @{
             Tags = @('Utilities', 'Automation', 'System')
             LicenseUri = ''
             ProjectUri = ''
             IconUri = ''
-            ReleaseNotes = 'Erste Version mit grundlegenden Hilfsfunktionen'
+            ReleaseNotes = 'Initial version with basic utility functions'
         }
     }
 }
